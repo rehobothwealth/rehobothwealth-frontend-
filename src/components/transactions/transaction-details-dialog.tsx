@@ -37,7 +37,7 @@ import {
   sendClassicPayment,
 } from '@/features/transactions/classic-payment';
 import { extractRiskDenial } from '@/features/transactions/risk';
-import { RiskDecisionBlock } from '@/features/transactions/components/risk-decision-block';
+import { RiskDecisionBlock } from '@/components/transactions/risk-decision-block';
 import { useWalletConnection } from '@/features/wallet/use-wallet-connection';
 import { ApiClientError } from '@/lib/api/client';
 import { transactionsApi } from '@/lib/api/endpoints';

@@ -82,11 +82,12 @@ to this app's same-origin BFF routes; the backend URL is never exposed to the cl
 ```
 src/
   app/            App Router pages, BFF route handlers, global styles
-    (marketing)/  Public marketing pages (home, about, features, security, pricing)
+    (marketing)/  Public marketing pages (about, features, security, pricing)
     (auth)/       Connect, verify, onboarding
     (dashboard)/  Protected application pages
     api/          Same-origin session, auth, and backend proxy routes
-  components/     UI primitives, layout/navigation, charts, shared components
+  components/     UI primitives, layout/navigation, feature UI (dashboard, portfolio,
+                  vaults, wallet, transactions, ai-assistant), charts, shared components
   config/         Site, Stellar network, and contract configuration
   features/       Feature modules (authentication, wallet, portfolio, assets, vaults,
                   strategies, transactions, analytics, ai)
@@ -147,7 +148,7 @@ ten contract ID overrides. **Never put secrets in `NEXT_PUBLIC_*` variables.**
 ## Testing
 
 ```bash
-npm test             # Vitest: 14 files, 60 tests
+npm test             # Vitest: 16 files, 65 tests
 npm run test:e2e     # Playwright: 13 browser journeys against mocked BFF routes
 ```
 

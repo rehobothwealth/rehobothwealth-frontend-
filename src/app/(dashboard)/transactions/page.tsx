@@ -40,9 +40,9 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { STELLAR_NETWORK, explorerTxUrl } from '@/config/stellar';
-import { ClassicRequestsSection } from '@/features/transactions/components/classic-requests-section';
-import { TransactionDetailsDialog } from '@/features/transactions/components/transaction-details-dialog';
-import { TransactionFormDialog } from '@/features/transactions/components/transaction-form-dialog';
+import { ClassicRequestsSection } from '@/components/transactions/classic-requests-section';
+import { TransactionDetailsDialog } from '@/components/transactions/transaction-details-dialog';
+import { TransactionFormDialog } from '@/components/transactions/transaction-form-dialog';
 import { assetsApi, transactionsApi, walletsApi } from '@/lib/api/endpoints';
 import { formatDateTime, formatRelativeTime } from '@/lib/formatting/date';
 import { transactionTypeLabel } from '@/lib/formatting/labels';

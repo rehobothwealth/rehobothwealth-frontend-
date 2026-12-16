@@ -26,7 +26,7 @@ vi.mock('@/lib/api/endpoints', () => ({
 
 vi.mock('sonner', () => ({ toast: toastMocks }));
 
-import { PortfolioFormDialog } from '@/features/portfolio/components/portfolio-form-dialog';
+import { PortfolioFormDialog } from '@/components/portfolio/portfolio-form-dialog';
 
 const savedPortfolio: Portfolio = {
   id: 'portfolio-1',

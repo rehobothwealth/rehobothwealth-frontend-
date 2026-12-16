@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PublicShell } from '@/components/layout/public-shell';
 import { IconTile, MarketingSection, SectionHeading } from '@/components/marketing/section';
 import { NetworkBadge } from '@/components/shared/network-badge';
 import { Badge } from '@/components/ui/badge';
@@ -27,7 +28,7 @@ import { STELLAR_NETWORK, explorerContractUrl } from '@/config/stellar';
 import { truncateMiddle } from '@/lib/utilities/utils';
 
 export const metadata: Metadata = {
-  title: 'Non-custodial wealth management on Stellar',
+  title: 'Non-custodial wealth management on Stellar · RehobothWealth',
   description:
     'RehobothWealth is a non-custodial, AI-assisted wealth management interface for Stellar and Soroban: transparent vaults, risk-checked transactions, and wallet-authorized actions.',
 };
@@ -216,7 +217,7 @@ export default function HomePage() {
   })).filter((item): item is typeof item & { id: string } => Boolean(item.id));
 
   return (
-    <>
+    <PublicShell>
       <section className="bg-hero-glow relative overflow-hidden border-b border-border/60">
         <div
           aria-hidden="true"
@@ -726,6 +727,6 @@ export default function HomePage() {
           </div>
         </div>
       </MarketingSection>
-    </>
+    </PublicShell>
   );
 }

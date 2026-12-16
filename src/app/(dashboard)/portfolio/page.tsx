@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { ConfirmedNetUnitsTable } from '@/features/analytics/components/confirmed-net-units-table';
-import { PortfolioFormDialog } from '@/features/portfolio/components/portfolio-form-dialog';
+import { ConfirmedNetUnitsTable } from '@/components/dashboard/confirmed-net-units-table';
+import { PortfolioFormDialog } from '@/components/portfolio/portfolio-form-dialog';
 import { ConfirmActionDialog } from '@/components/shared/confirm-action-dialog';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';

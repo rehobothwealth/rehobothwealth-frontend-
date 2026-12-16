@@ -25,7 +25,10 @@ SameSite=Lax, Secure in production, and is set by the `/api/auth` route handlers
 
 ## Route groups
 
-- `src/app/(marketing)` — statically rendered marketing pages and public layout. No session needed.
+- `src/app/page.tsx` — statically rendered landing page wrapped by `PublicShell`. No session
+  needed.
+- `src/app/(marketing)` — statically rendered About, Features, Security, and Pricing pages with
+  the shared public layout. No session needed.
 - `src/app/(auth)` — `/connect-wallet`, `/verify`, `/onboarding`. Wallet connection, SEP-53
   challenge signing, and post-verification routing.
 - `src/app/(dashboard)` — protected workspace. `layout.tsx` checks the session cookie on the
@@ -40,13 +43,13 @@ SameSite=Lax, Secure in production, and is set by the `/api/auth` route handlers
 ```
 src/features/
   ai/            deterministic answer engine and guardrails
-  analytics/     analytics tables/components
+  analytics/     confirmed-activity and net-unit series helpers
   assets/        asset registry filtering helpers
   authentication/ AuthGate, session hook, verify/connect/onboarding views
   notifications/ notification helpers
-  portfolio/     portfolio form/dialog components
-  strategies/    strategy catalog filtering helpers and metadata views
-  transactions/  classic payment builder, risk parsing, dialogs, request sections
+  portfolio/     portfolio form defaults and payload helpers
+  strategies/    strategy catalog filtering helpers
+  transactions/  classic payment builder, risk parsing
   vaults/        vault record and on-chain action components
   wallet/        Freighter wrapper, wallet service, connection hook, wallet settings
 ```
@@ -57,7 +60,8 @@ formatting, hooks, errors), shared hooks under `src/hooks`, and CSV export utili
 
 Shared concerns live under `src/lib` (API client, formatting, validation schemas, export, query
 keys, utilities), `src/components` (UI primitives, shared components, layout, navigation, charts,
-marketing), `src/providers`, and `src/config` (site metadata, Stellar network/contract config).
+marketing, and feature UI for dashboard, portfolio, vaults, wallet, transactions, and AI
+assistant), `src/providers`, and `src/config` (site metadata, Stellar network/contract config).
 
 ## Data flow conventions
 

@@ -19,6 +19,11 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  EMPTY_PORTFOLIO_FORM_VALUES,
+  portfolioFormDefaults,
+  toPortfolioPayload,
+} from '@/features/portfolio/form';
 import { portfoliosApi } from '@/lib/api/endpoints';
 import { queryKeys } from '@/lib/query/keys';
 import { getErrorMessage } from '@/lib/utilities/utils';
@@ -35,12 +40,6 @@ interface PortfolioFormDialogProps {
   portfolio?: Portfolio | null;
   onSaved?: (portfolio: Portfolio) => void;
 }
-
-const EMPTY_VALUES: PortfolioFormValues = {
-  name: '',
-  description: '',
-  baseCurrency: 'USD',
-};
 
 export function PortfolioFormDialog({
   open,
@@ -59,7 +58,7 @@ export function PortfolioFormDialog({
     formState: { errors },
   } = useForm<PortfolioFormValues, unknown, PortfolioFormOutput>({
     resolver: zodResolver(portfolioFormSchema),
-    defaultValues: EMPTY_VALUES,
+    defaultValues: EMPTY_PORTFOLIO_FORM_VALUES,
   });
 
   useEffect(() => {
@@ -68,25 +67,13 @@ export function PortfolioFormDialog({
     }
     /* eslint-disable react-hooks/set-state-in-effect -- reset form state each time the dialog opens */
     setFormError(null);
-    reset(
-      portfolio
-        ? {
-            name: portfolio.name,
-            description: portfolio.description ?? '',
-            baseCurrency: portfolio.baseCurrency,
-          }
-        : EMPTY_VALUES,
-    );
+    reset(portfolioFormDefaults(portfolio));
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [open, portfolio, reset]);
 
   const mutation = useMutation({
     mutationFn: (values: PortfolioFormOutput) => {
-      const payload = {
-        name: values.name,
-        description: values.description || undefined,
-        baseCurrency: values.baseCurrency,
-      };
+      const payload = toPortfolioPayload(values);
       return portfolio
         ? portfoliosApi.update(portfolio.id, payload)
         : portfoliosApi.create(payload);

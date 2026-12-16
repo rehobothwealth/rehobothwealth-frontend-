@@ -21,7 +21,7 @@ vi.mock('@/lib/api/endpoints', () => ({
 
 vi.mock('sonner', () => ({ toast: toastMocks }));
 
-import { TransactionFormDialog } from '@/features/transactions/components/transaction-form-dialog';
+import { TransactionFormDialog } from '@/components/transactions/transaction-form-dialog';
 
 const VALID_ADDRESS = 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF';
 

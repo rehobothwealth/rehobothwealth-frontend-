@@ -10,7 +10,7 @@ Runner: Vitest with jsdom, React Testing Library, jest-dom, and a shared setup f
 npm test
 ```
 
-Coverage (14 files, 60 tests):
+Coverage (16 files, 65 tests):
 
 Unit tests (`tests/unit/`):
 
@@ -26,6 +26,8 @@ Unit tests (`tests/unit/`):
   sync.
 - `asset-filters.test.ts` — asset network collection, type/status/network/search filters.
 - `strategy-filters.test.ts` — category collection, status/category/search filters.
+- `portfolio-form.test.ts` — portfolio form defaults and payload normalization.
+- `analytics-series.test.ts` — confirmed activity and positive net-unit series building.
 
 Integration/component tests (`tests/integration/`):
 

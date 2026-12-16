@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { Spinner } from '@/components/shared/loading';
 import { StatusBadge } from '@/components/shared/status-badge';
-import { VaultRecordFormDialog } from '@/features/vaults/components/vault-record-form-dialog';
+import { VaultRecordFormDialog } from '@/components/vaults/vault-record-form-dialog';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

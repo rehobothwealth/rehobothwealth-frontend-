@@ -20,7 +20,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { Field } from '@/components/shared/field';
 import { Spinner } from '@/components/shared/loading';
-import { RiskDecisionBlock } from '@/features/transactions/components/risk-decision-block';
+import { RiskDecisionBlock } from '@/components/transactions/risk-decision-block';
 import { extractRiskDenial } from '@/features/transactions/risk';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';

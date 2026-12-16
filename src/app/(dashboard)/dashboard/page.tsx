@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ConfirmedNetUnitsTable } from '@/features/analytics/components/confirmed-net-units-table';
+import { ConfirmedNetUnitsTable } from '@/components/dashboard/confirmed-net-units-table';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { LimitationsAlert } from '@/components/shared/limitations-alert';

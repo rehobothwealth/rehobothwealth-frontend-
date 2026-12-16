@@ -16,7 +16,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { PageHeader } from '@/components/shared/page-header';
 import { PageLoading } from '@/components/shared/loading';
-import { VaultRecordsSection } from '@/features/vaults/components/vault-records-section';
+import { VaultRecordsSection } from '@/components/vaults/vault-records-section';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

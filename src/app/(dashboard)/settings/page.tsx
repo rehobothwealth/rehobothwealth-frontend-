@@ -47,7 +47,7 @@ import {
 } from '@/config/stellar';
 import { useAuth } from '@/features/authentication/auth-gate';
 import { UNAUTHENTICATED_SESSION } from '@/features/authentication/use-session';
-import { WalletsSettings } from '@/features/wallet/components/wallets-settings';
+import { WalletsSettings } from '@/components/wallet/wallets-settings';
 import { disconnectFreighterWallet } from '@/features/wallet/wallet-service';
 import { authApi, usersApi } from '@/lib/api/endpoints';
 import { formatDateTime } from '@/lib/formatting/date';

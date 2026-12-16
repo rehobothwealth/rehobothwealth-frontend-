@@ -5,7 +5,13 @@ import { Activity, BarChart3, CircleAlert, Download, Info, RefreshCw, Wallet } f
 import { useMemo } from 'react';
 import { ConfirmedActivityChart } from '@/components/charts/confirmed-activity-chart';
 import { NetUnitCompositionChart } from '@/components/charts/net-unit-composition-chart';
-import { ConfirmedNetUnitsTable } from '@/features/analytics/components/confirmed-net-units-table';
+import { ConfirmedNetUnitsTable } from '@/components/dashboard/confirmed-net-units-table';
+import {
+  buildConfirmedActivitySeries,
+  buildNetUnitCompositionSeries,
+  hasConfirmedActivity,
+  sumPositiveNetUnits,
+} from '@/features/analytics/series';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { LimitationsAlert } from '@/components/shared/limitations-alert';
@@ -27,11 +33,6 @@ import type { AnalyticsOverview, ConfirmedNetUnits, LifecycleCounts } from '@/ty
 
 function lifecycleStatusEntries(counts: LifecycleCounts): Array<[string, number]> {
   return Object.entries(counts.byStatus).sort((a, b) => b[1] - a[1]);
-}
-
-function toNumber(value: string): number {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
 }
 
 interface LifecycleRow {
@@ -140,34 +141,10 @@ export default function AnalyticsPage() {
 
   const overview = overviewQuery.data;
 
-  const barData = useMemo(() => {
-    if (!overview) {
-      return [];
-    }
-    return overview.confirmedNetUnits.map((row) => ({
-      symbol: row.symbol,
-      deposits: toNumber(row.confirmedDeposits),
-      withdrawals: toNumber(row.confirmedWithdrawals),
-      decimals: row.decimals ?? 7,
-    }));
-  }, [overview]);
-
-  const allocationData = useMemo(() => {
-    if (!overview) {
-      return [];
-    }
-    return overview.confirmedNetUnits
-      .map((row) => ({
-        symbol: row.symbol,
-        netUnits: Math.max(0, toNumber(row.netUnits)),
-        netUnitsRaw: row.netUnits,
-        decimals: row.decimals ?? 7,
-      }))
-      .filter((row) => row.netUnits > 0);
-  }, [overview]);
-
-  const hasBarData = barData.some((row) => row.deposits > 0 || row.withdrawals > 0);
-  const totalPositiveNetUnits = allocationData.reduce((sum, row) => sum + row.netUnits, 0);
+  const barData = useMemo(() => buildConfirmedActivitySeries(overview), [overview]);
+  const allocationData = useMemo(() => buildNetUnitCompositionSeries(overview), [overview]);
+  const hasBarData = hasConfirmedActivity(barData);
+  const totalPositiveNetUnits = sumPositiveNetUnits(allocationData);
 
   const isLoading = overviewQuery.isPending && !overview;
   const isError = overviewQuery.isError && !overview;

@@ -1,14 +1,5 @@
-import { PublicFooter } from '@/components/layout/public-footer';
-import { PublicHeader } from '@/components/layout/public-header';
+import { PublicShell } from '@/components/layout/public-shell';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-dvh flex-col bg-background">
-      <PublicHeader />
-      <main id="main-content" className="flex-1">
-        {children}
-      </main>
-      <PublicFooter />
-    </div>
-  );
+  return <PublicShell>{children}</PublicShell>;
 }
