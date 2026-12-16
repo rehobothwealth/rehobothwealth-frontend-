@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+playwright-report
+test-results
+coverage
+docs
+README.md
+LICENSE
+.env*
